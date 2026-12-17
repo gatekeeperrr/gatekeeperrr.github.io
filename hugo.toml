@@ -23,7 +23,7 @@ disableKinds = ["taxonomy", "term"]
   priority = 0.5
 
 [pagination]
-  pagerSize = 20
+  pagerSize = 100
 
 [params]
   description = "Security research, CTF writeups and blog posts on pwn, malware analysis and reverse engineering."
