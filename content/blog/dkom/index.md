@@ -1,3 +1,8 @@
+---
+title: "How DKOM works and why it doesn't anymore"
+date: 2026-12-21
+description: "explanation of how DKOM works, including manual windbg walkthrough and c driver"
+---
 
 
 ### Table of Contents
