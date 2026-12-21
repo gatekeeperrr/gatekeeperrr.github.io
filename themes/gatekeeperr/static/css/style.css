@@ -112,10 +112,6 @@ h2.section-title{font-family:'Inter',sans-serif;font-size:14px;font-weight:600;c
 .nav.mobile-open .hamburger span:nth-child(2){opacity:0;}
 .nav.mobile-open .hamburger span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
 
-/* GISCUS */
-.giscus-wrap{margin-top:60px;padding-top:28px;border-top:1px solid var(--border);}
-.giscus-label{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#555;margin-bottom:20px;}
-
 /* FOOTER */
 .footer{width:100%;background:var(--bg);border-top:1px solid var(--border);}
 .footer-inner{max-width:1000px;margin:0 auto;margin-left:max(0px, calc(50% - 540px));display:flex;justify-content:space-between;align-items:flex-end;padding:32px 24px;flex-wrap:wrap;gap:16px;}

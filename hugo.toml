@@ -29,7 +29,3 @@ disableKinds = ["taxonomy", "term"]
   description = "Security research, CTF writeups and blog posts on pwn, malware analysis and reverse engineering."
   github = "https://github.com/gatekeeperrr"
   twitter = "https://x.com/gatekeeperr0"
-  giscusRepo       = "gatekeeperrr/blog_comments"
-  giscusRepoId     = "R_kgDOSfPezw"
-  giscusCategory   = "General"
-  giscusCategoryId = "DIC_kwDOSfPez84C9L2H"
