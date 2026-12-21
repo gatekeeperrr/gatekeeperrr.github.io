@@ -5,18 +5,7 @@ description: "explanation of how DKOM works, including manual windbg walkthrough
 ---
 
 
-### Table of Contents
-
-1. Intro
-2. Theory
-3. walking and unlinking in windbg
-4. C-Driver
-5. PatchGuard & Detection
-6. Conclusion
-
-
-
-### Intro
+## Intro
 
 DKOM is short for Direct Kernel Object Manipulation and is a common windows rootkit technique, where the goal is to manipulate kernel data structures to hide process's, drivers or other objects from tools that rely on these kernel data structures.
 The windows kernel maintains a double-linked list of all running processes. Every tool that enumerates processes like task manager, EnumProcesses or even WinDbg walks this list.
@@ -24,7 +13,7 @@ By unlinking a process from this list it becomes invisible to these tools, while
 However this technique has heavy limitations today, especially when it comes to modern detection mechanisms. 
 
 
-### Theory 
+## Theory 
 
 To understand DKOM we first need to look at three things: `_EPROCESS`, `ActiveProcessLinks`, `_LIST_ENTRY` (Flink/Blink).
 
@@ -42,7 +31,7 @@ The following graphic illustrates this:
 The graphic only shows 3 processes, a true linked list consists of significantly more processes and forms a circular chain. The last process's `Flink` points back to the first, and the first process's `Blink` points back to the last.
 
 
-### walking and unlinking in windbg
+## walking and unlinking in windbg
 
 To unlink the process we just need to manipulate the previous process's Flink and the next process's blink. In our example we want to unlink explorer.exe, so we have to manipulate the `userinit.exe`'s Flink to point to the `svchost.exe`'s `ActiveProcessLinks` and the `svchost.exe`'s Blink to the `userinit.exe`'s `ActiveProcessLinks`. 
 
@@ -82,7 +71,7 @@ In windbg we can edit a pointer with the `eq` command (short for `edit quadword`
 Afterwards you can verify with `!process 0 0 explorer.exe`. WinDbg will return nothing because explorer.exe has been unlinked from the list. The process continues to execute normally, but is now invisible to any tool that relies on the `ActiveProcessLinks` chain.
 
 
-### C-Driver
+## C-Driver
 
 In C, the procedure is quite similar to WinDbg. First, we get a pointer to the current process's `_EPROCESS` structure using `PsGetCurrentProcess()`. From there, we add the offset to reach `ActiveProcessLinks`, then walk the linked list by following each Flink until we find our target. Once found, the unlink is the same two pointer writes we did manually.
 The offsets used in this example are specific to the Windows build I tested. I hard coded them because the focus is on the technique itself, so make sure you retrieve the offsets dynamically or adjust them using Windbg for your specific build.
@@ -147,7 +136,7 @@ NTSTATUS DriverEntry(PDRIVER_OBJECT DriverObject, PUNICODE_STRING RegistryPath) 
 
 
 
-### PatchGuard & Detection
+## PatchGuard & Detection
 
 If you tested the C driver above (obv. with testsigning on) or the WinDbg manual patch (recommended) you maybe realized that you got a BSOD, with the error code `CRITICAL_STRUCTURE_CORRUPTION` (BugCode: 0x109). This is the KernelPatchProtection.(PatchGuard)
 PatchGuard is a kernel patch protection feature that is active in 64-bit versions of Windows.
@@ -158,7 +147,7 @@ PatchGuard is the loud failure mode. The quiet one is detection, and it's the re
 
 
 
-### Conclusion
+## Conclusion
 
 DKOM is a relatively old technique that is primarily useful for tricking the human eye. While it can make a process disappear from the Windows Task Manager, it's effectiveness beyond that is rather limited. Most technical detection mechanisms, including EDR's and traditional forensic tools (at least I hope forensics use them), can still detect the hidden process.
 
