@@ -76,7 +76,7 @@ h2.section-title{font-family:'Inter',sans-serif;font-size:14px;font-weight:600;c
 .md h2{font-size:21px;font-weight:600;color:#e0e0e0;margin:2.2em 0 0.6em;padding-bottom:8px;border-bottom:1px solid var(--border);}
 .md h3{font-size:17px;font-weight:600;color:#d0d0d0;margin:1.8em 0 0.5em;}
 .md h4{font-size:15px;font-weight:600;color:#c0c0c0;margin:1.4em 0 0.4em;}
-.md code{background:#2e3236;color:#c8c8c0;padding:2px 6px;font-family:'JetBrains Mono',monospace;font-size:13px;border-radius:3px;border:none;}
+.md code{background:#2a2e32;color:#c8c8c0;padding:2px 6px;font-family:'JetBrains Mono',monospace;font-size:13px;border-radius:3px;border:none;}
 .md pre{background:#181818;border:1px solid #2a2a2a;border-radius:5px;padding:18px 20px;overflow-x:auto;margin:1.4em 0;line-height:1.65;}
 .md pre code{background:none;border:none;padding:0;color:#c8c8c0;font-size:13px;}
 .md .highlight{background:#181818;border:1px solid #2a2a2a;border-radius:5px;overflow-x:auto;margin:1.4em 0;}
