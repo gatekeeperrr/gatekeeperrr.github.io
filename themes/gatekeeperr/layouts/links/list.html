@@ -1,6 +1,6 @@
 {{ define "main" }}
 <h2 class="section-title">links</h2>
-{{ range hugo.Data.links }}
+{{ range site.Data.links }}
 <div class="item">
   <a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>
   {{ with .desc }}<span class="meta">{{ . }}</span>{{ end }}
