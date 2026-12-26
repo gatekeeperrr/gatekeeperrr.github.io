@@ -116,3 +116,5 @@ The integer overflow allocates a tiny buffer while the byte swap loop runs over 
 Confirmed impact is a Denial of Service (host process crash). Given the bug class, a controlled write into neighboring heap objects combined with the read based info leak makes RCE on the host a realistic escalation path, though it would require heap grooming and is not yet demonstrated.
 
 Oracle has assigned the following CVSS score: 5.5 `AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H`
+PoC is on my github: 
+https://www.oracle.com/security-alerts/cspudec2026.html
