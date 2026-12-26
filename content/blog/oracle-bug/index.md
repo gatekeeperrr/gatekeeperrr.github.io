@@ -1,4 +1,8 @@
-
+---
+title: "CVE-2026-127584: Heap Out-of-Bounds Write in VirtualBox's VHDX parsing"
+date: 2026-12-26
+description: "my first cve in oracle virtualbox's VHDX parsing"
+---
 
 ## The Bug
 
