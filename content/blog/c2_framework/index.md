@@ -460,10 +460,13 @@ I asked the agent if he is alive and he answered with pong, after that I tasked 
 
 That's it. I hope this article was interesting and you learned something new. I personally learned a lot about Winsock, threading and structuring bigger projects. In the future I want to implement:
 - File Transfer (upload/download)
+- BOF
 - Persistence
 - Traffic-Padding
 - mTLS listener
 - more agents and loader
+
+You can find the code here: https://github.com/gatekeeperrr/FrenzyC2
 
 If you have any recommendations or feedback I would really appreciate it. You can contact me on 
 @https://x.com/gatekeeperr0
